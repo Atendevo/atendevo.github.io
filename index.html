@@ -103,10 +103,21 @@
     <div class="contact" id="contato">
       <div class="eyebrow">Vamos começar por mensagem</div><h2>Conte como sua empresa recebe e acompanha os pedidos.</h2>
       <p class="sub">Envie um e-mail com o nome da empresa, cidade, quantidade aproximada de pedidos por mês e como vocês controlam os orçamentos hoje. A Atendevo analisa as informações e responde por escrito com os próximos passos. Não é necessário marcar uma reunião.</p>
-      <div class="actions"><a class="btn" href="mailto:contato.atendevo@gmail.com?subject=Diagnostico%20comercial%20-%20Atendevo&body=Nome%20da%20empresa%3A%0ACidade%3A%0AQuantidade%20aproximada%20de%20pedidos%20por%20mes%3A%0AComo%20controlam%20os%20orcamentos%20hoje%3A%0APrincipal%20dificuldade%3A">Enviar informações por e-mail</a></div>
-      <p style="color:#aab7c8;font-size:.9rem;margin:17px 0 0"><a href="mailto:contato.atendevo@gmail.com">contato.atendevo@gmail.com</a></p><p class="small-note">O envio dessas informações não gera contratação. Seus dados serão usados apenas para responder ao contato e avaliar a solicitação.</p>
+      <div class="actions"><a class="btn" data-analytics-event="contact_email_click" href="mailto:contato.atendevo@gmail.com?subject=Diagnostico%20comercial%20-%20Atendevo&body=Nome%20da%20empresa%3A%0ACidade%3A%0AQuantidade%20aproximada%20de%20pedidos%20por%20mes%3A%0AComo%20controlam%20os%20orcamentos%20hoje%3A%0APrincipal%20dificuldade%3A">Enviar informações por e-mail</a></div>
+      <p style="color:#aab7c8;font-size:.9rem;margin:17px 0 0"><a data-analytics-event="contact_email_click" href="mailto:contato.atendevo@gmail.com">contato.atendevo@gmail.com</a></p><p class="small-note">O envio dessas informações não gera contratação. Seus dados serão usados apenas para responder ao contato e avaliar a solicitação.</p>
     </div>
   </div></section>
 </main>
 <footer><div class="wrap foot"><span class="brand">ATENDE<span>VO</span></span><span>© 2026 Atendevo. Informações e escopo são confirmados por escrito antes de cada contratação.</span></div></footer>
+  <script>
+    document.addEventListener('click', function(event) {
+      const link = event.target.closest('a[data-analytics-event]');
+      if (!link || typeof gtag !== 'function') return;
+      gtag('event', link.dataset.analyticsEvent, {
+        method: 'email',
+        link_url: link.href,
+        transport_type: 'beacon'
+      });
+    });
+  </script>
 </body></html>
