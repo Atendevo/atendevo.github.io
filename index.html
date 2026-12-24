@@ -33,17 +33,26 @@
     .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:23px}.icon{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(100,169,255,.13);color:var(--blue);font-weight:850}.card h3{margin:16px 0 7px;font-size:1.1rem}.card p{margin:0;color:var(--muted);font-size:.95rem}
     .band{background:#101b2d;border-block:1px solid var(--line)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.step{border-top:2px solid var(--blue);padding-top:17px}.num{color:var(--blue);font-weight:850;font-size:.8rem;letter-spacing:.1em}.step h3{margin:9px 0}.step p{color:var(--muted);margin:0}
     .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:24px}.panel ul{padding-left:20px;color:var(--muted);margin-bottom:0}.panel li{margin:7px 0}
+    .demo-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+    .demo-column{background:rgba(17,28,46,.72);border:1px solid var(--line);border-radius:13px;padding:13px;min-width:0}
+    .demo-column h3{font-size:.88rem;margin:0 0 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .demo-count{font-size:.75rem;color:var(--muted);font-weight:600}
+    .demo-ticket{background:#17243a;border:1px solid var(--line);border-radius:9px;padding:12px;margin-top:9px}
+    .demo-ticket strong{display:block;font-size:.87rem}
+    .demo-ticket span{display:block;color:var(--muted);font-size:.78rem;margin-top:4px}
+    .demo-status{display:inline-block!important;width:max-content;background:rgba(100,169,255,.12);color:var(--blue)!important;border-radius:20px;padding:3px 8px;margin-top:9px!important;font-size:.7rem!important}
+    .demo-caption{font-size:.82rem;color:var(--muted);margin-top:15px}
     .notice{border-left:3px solid var(--green);padding:13px 17px;background:rgba(112,223,189,.07);color:var(--muted);border-radius:0 10px 10px 0;margin-top:22px}.audience{display:grid;grid-template-columns:1fr 1fr;gap:16px}.audience .card{height:100%}.faq{display:grid;gap:11px}.faq details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px 20px}.faq summary{font-weight:750;cursor:pointer}.faq details p{color:var(--muted);margin:12px 0 0}.small-note{font-size:.9rem;color:var(--muted)}
     .contact{background:linear-gradient(120deg,rgba(51,119,206,.18),rgba(112,223,189,.08));border:1px solid var(--line);border-radius:20px;padding:36px}
     footer{padding:26px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-    @media(max-width:760px){nav{padding:13px 0;align-items:flex-start;flex-direction:column;gap:8px}.navlinks{display:flex;flex-wrap:wrap;gap:8px 17px;font-size:.88rem}.hero{padding:65px 0}.grid,.steps,.two,.audience{grid-template-columns:1fr}.contact{padding:25px}}
+    @media(max-width:900px){.demo-board{grid-template-columns:repeat(2,minmax(0,1fr))}}\n    @media(max-width:760px){.demo-board{grid-template-columns:1fr 1fr}nav{padding:13px 0;align-items:flex-start;flex-direction:column;gap:8px}.navlinks{display:flex;flex-wrap:wrap;gap:8px 17px;font-size:.88rem}.hero{padding:65px 0}.grid,.steps,.two,.audience{grid-template-columns:1fr}.contact{padding:25px}}
   </style>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <header><div class="wrap"><nav aria-label="Navegação principal">
   <a class="brand" href="#inicio">ATENDE<span>VO</span></a>
-  <div class="navlinks"><a href="#solucoes">Soluções</a><a href="#processo">Como funciona</a><a href="#limites">Escopo</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></div>
+  <div class="navlinks"><a href="#solucoes">Soluções</a><a href="#demonstracao">Exemplo visual</a><a href="#processo">Como funciona</a><a href="#limites">Escopo</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></div>
 </nav></div></header>
 <main id="conteudo">
   <section class="hero" id="inicio"><div class="wrap">
@@ -60,6 +69,17 @@
       <article class="card"><div class="icon">02</div><h3>Controle de orçamentos</h3><p>Montamos etapas claras para identificar novos pedidos, propostas enviadas, retornos pendentes, serviços fechados e oportunidades encerradas.</p></article>
       <article class="card"><div class="icon">03</div><h3>Tarefas e acompanhamento</h3><p>Configuramos lembretes e uma rotina simples para que os responsáveis saibam quem precisa de retorno e quando.</p></article>
     </div>
+  </div></section>
+
+  <section id="demonstracao" class="band"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">Exemplo visual</div><h2>Veja como um orçamento pode ser acompanhado.</h2><p class="sub">Em vez de procurar conversas antigas, a equipe visualiza em que etapa cada oportunidade está e qual retorno precisa acontecer.</p></div>
+    <div class="demo-board" aria-label="Exemplo fictício de quadro de acompanhamento comercial">
+      <div class="demo-column"><h3>Novo pedido <span class="demo-count">01</span></h3><div class="demo-ticket"><strong>Cliente Exemplo A</strong><span>Instalação de ar-condicionado</span><span class="demo-status">Registrar necessidade</span></div></div>
+      <div class="demo-column"><h3>Orçamento enviado <span class="demo-count">01</span></h3><div class="demo-ticket"><strong>Cliente Exemplo B</strong><span>Manutenção preventiva</span><span class="demo-status">Proposta enviada</span></div></div>
+      <div class="demo-column"><h3>Aguardando retorno <span class="demo-count">01</span></h3><div class="demo-ticket"><strong>Cliente Exemplo C</strong><span>Limpeza de equipamentos</span><span class="demo-status">Programar acompanhamento</span></div></div>
+      <div class="demo-column"><h3>Concluído <span class="demo-count">01</span></h3><div class="demo-ticket"><strong>Cliente Exemplo D</strong><span>Instalação concluída</span><span class="demo-status">Registrar resultado</span></div></div>
+    </div>
+    <p class="demo-caption">Demonstração ilustrativa: nomes, serviços e quantidades são fictícios. O quadro real é configurado conforme o processo e a ferramenta escolhidos para cada empresa. Esta imagem não representa um sistema conectado ou uma automação em funcionamento.</p>
   </div></section>
 
   <section><div class="wrap">
